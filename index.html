@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MediDesk — Your clinic, organized. Your data, yours.</title>
+<meta name="description" content="MediDesk is a local-first doctor–patient management app for solo doctors and small clinics. Book consultations, keep complete digital patient files, and work fully offline. Your patient data never leaves your clinic." />
+<meta name="theme-color" content="#466362" />
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="MediDesk — Your clinic, organized. Your data, yours." />
+<meta property="og:description" content="Appointments, patient files and consultation notes in one calm app that runs on your own computer. Works offline. No cloud." />
+<meta property="og:site_name" content="MediDesk" />
+<meta property="og:locale" content="en" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23466362'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23FAF8F7' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+<style>
+/* ============================================================
+   MediDesk landing page — single file, no external requests
+   Palette defined once here.
+   ============================================================ */
+:root{
+  /* Base brand colors */
+  --granite:#466362;
+  --taupe:#938581;
+  --lavender:#8896AB;
+
+  /* Extended palette (tints + shades only) */
+  --granite-dark:#354B4A;
+  --granite-tint:#E9EEED;
+  --taupe-tint:#F1EDEB;
+  --lavender-tint:#ECEFF4;
+  --ink:#2B3635;
+  --paper:#FAF8F7;
+  --white:#FFFFFF;
+
+  /* Derived helpers */
+  --line: rgba(70,99,98,.16);
+  --line-warm: rgba(147,133,129,.28);
+  --muted:#5A6766;
+  --shadow-sm: 0 1px 2px rgba(43,54,53,.06), 0 4px 12px rgba(43,54,53,.05);
+  --shadow-md: 0 2px 4px rgba(43,54,53,.06), 0 14px 34px rgba(43,54,53,.09);
+  --radius:14px;
+  --radius-lg:20px;
+  --max:1160px;
+  --pad:clamp(20px,5vw,32px);
+  --section-y:clamp(64px,8vw,112px);
+  --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--paper);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%}
+h1,h2,h3,h4{line-height:1.15;letter-spacing:-.02em;margin:0 0 .5em;color:var(--granite);font-weight:700}
+h1{font-size:clamp(2rem,4.6vw,3.5rem)}
+h2{font-size:clamp(1.6rem,3vw,2.4rem)}
+h3{font-size:1.15rem;letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:var(--granite)}
+ul,ol{margin:0;padding:0;list-style:none}
+
+.container{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.section{padding-block:var(--section-y)}
+.bg-paper{background:var(--paper)}
+.bg-granite-tint{background:var(--granite-tint)}
+.bg-taupe-tint{background:var(--taupe-tint)}
+.bg-granite{background:var(--granite);color:var(--paper)}
+.bg-granite h2,.bg-granite h3{color:var(--white)}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--granite);background:var(--lavender-tint);
+  border:1px solid var(--line);border-radius:999px;
+  padding:6px 14px;margin-bottom:18px;
+}
+.section-head{max-width:640px;margin-bottom:clamp(32px,5vw,52px)}
+.section-head p{color:var(--muted);margin:0;font-size:1.05rem}
+.center{text-align:center;margin-inline:auto}
+
+/* ---------------- Buttons ---------------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font:inherit;font-weight:600;font-size:1rem;
+  padding:14px 26px;border-radius:12px;
+  text-decoration:none;cursor:pointer;border:1px solid transparent;
+  transition:transform .18s ease, background-color .18s ease, box-shadow .18s ease, color .18s ease;
+}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--lavender);outline-offset:3px;
+}
+.btn-primary{background:var(--granite);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-primary:hover{background:var(--granite-dark);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.btn-secondary{background:transparent;color:var(--granite);border-color:var(--taupe)}
+.btn-secondary:hover{background:var(--taupe-tint);transform:translateY(-2px)}
+.btn-light{background:var(--white);color:var(--granite)}
+.btn-light:hover{background:var(--lavender-tint);transform:translateY(-2px)}
+.btn-ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-ghost-light:hover{background:rgba(255,255,255,.12)}
+.btn svg{flex:none}
+
+/* ---------------- Navbar ---------------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,248,247,.92);
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line-warm);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:1.12rem;color:var(--granite);letter-spacing:-.02em}
+.brand svg{flex:none}
+.nav-links{display:none;align-items:center;gap:6px}
+.nav-links a{
+  text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem;
+  padding:9px 14px;border-radius:9px;transition:background-color .16s ease,color .16s ease;
+}
+.nav-links a:hover{background:var(--granite-tint);color:var(--granite)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-actions .btn{padding:11px 20px;font-size:.95rem}
+.nav-cta-desktop{display:none}
+.menu-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:11px;
+  background:var(--white);border:1px solid var(--line-warm);color:var(--granite);cursor:pointer;
+}
+.menu-toggle:hover{background:var(--granite-tint)}
+.mobile-menu{display:none;border-top:1px solid var(--line-warm);background:var(--paper)}
+.mobile-menu.is-open{display:block}
+.mobile-menu ul{padding:10px var(--pad) 20px;display:grid;gap:2px}
+.mobile-menu a{
+  display:block;text-decoration:none;color:var(--ink);font-weight:500;
+  padding:13px 10px;border-radius:10px;
+}
+.mobile-menu a:hover{background:var(--granite-tint);color:var(--granite)}
+.mobile-menu .btn{width:100%;margin-top:8px}
+
+@media (min-width: 1024px){
+  .nav-links{display:flex}
+  .nav-cta-desktop{display:inline-flex}
+  .menu-toggle{display:none}
+  .mobile-menu{display:none !important}
+}
+
+/* ---------------- Hero ---------------- */
+.hero{
+  padding-block:clamp(48px,7vw,88px) clamp(56px,8vw,104px);
+  background:
+    radial-gradient(900px 420px at 88% -10%, rgba(136,150,171,.18), transparent 65%),
+    radial-gradient(700px 380px at 5% 10%, rgba(147,133,129,.14), transparent 60%),
+    var(--paper);
+  overflow:hidden;
+}
+.hero-grid{display:grid;gap:clamp(36px,5vw,56px);align-items:center}
+.hero-copy{max-width:600px}
+.hero h1{margin-bottom:18px}
+.hero-sub{font-size:clamp(1.03rem,1.5vw,1.18rem);color:var(--muted);max-width:52ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.hero-note{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.9rem;margin:0}
+.hero-note svg{flex:none;color:var(--granite)}
+@media (min-width: 1024px){
+  .hero-grid{grid-template-columns: 1fr 1.06fr;gap:48px}
+}
+
+/* App mockup (pure CSS + SVG) */
+.mockup{
+  position:relative;border-radius:var(--radius-lg);
+  background:var(--white);border:1px solid var(--line-warm);
+  box-shadow:var(--shadow-md);
+  overflow:hidden;
+}
+.mockup-bar{
+  display:flex;align-items:center;gap:8px;
+  padding:11px 14px;background:var(--granite-tint);border-bottom:1px solid var(--line);
+}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--taupe);opacity:.55}
+.mockup-title{margin-left:8px;font-size:.78rem;font-weight:600;color:var(--granite);letter-spacing:.02em}
+.mockup-body{display:grid;gap:14px;padding:16px}
+@media (min-width: 640px){ .mockup-body{grid-template-columns: 1.05fr .95fr} }
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.panel-head span{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--taupe)}
+.pill{font-size:.66rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--lavender-tint);color:#48536A;border:1px solid rgba(136,150,171,.4)}
+
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px;text-align:center}
+.week div{font-size:.66rem;font-weight:600;color:var(--muted)}
+.week .today{color:var(--granite);font-weight:800}
+
+.slots{display:grid;gap:6px}
+.slot{
+  display:flex;align-items:center;gap:8px;
+  font-size:.74rem;padding:7px 9px;border-radius:8px;
+  background:var(--white);border:1px solid var(--line);
+}
+.slot b{font-weight:700;color:var(--granite);font-variant-numeric:tabular-nums}
+.slot span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot.is-active{background:var(--granite);border-color:var(--granite)}
+.slot.is-active b,.slot.is-active span{color:#fff}
+.slot.is-soft{background:var(--taupe-tint);border-color:var(--line-warm)}
+.slot-bar{width:3px;height:16px;border-radius:2px;background:var(--lavender);flex:none}
+
+.patient-card{display:grid;gap:10px}
+.avatar{
+  width:38px;height:38px;border-radius:50%;background:var(--lavender);
+  color:#fff;display:grid;place-items:center;font-weight:700;font-size:.82rem;flex:none;
+}
+.patient-row{display:flex;align-items:center;gap:10px}
+.patient-row strong{display:block;font-size:.85rem;color:var(--ink)}
+.patient-row small{font-size:.72rem;color:var(--muted)}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.meta{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:8px}
+.meta em{display:block;font-style:normal;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--taupe);font-weight:700;margin-bottom:2px}
+.meta span{font-size:.78rem;color:var(--ink);font-weight:600}
+.note-lines{display:grid;gap:5px;margin-top:10px}
+.note-lines i{display:block;height:6px;border-radius:3px;background:var(--granite-tint)}
+.note-lines i:nth-child(2){width:88%}
+.note-lines i:nth-child(3){width:70%}
+
+/* ---------------- Trust strip ---------------- */
+.trust{background:var(--granite-tint);border-block:1px solid var(--line)}
+.trust ul{display:grid;gap:14px;padding-block:26px}
+.trust li{display:flex;align-items:center;gap:12px;font-size:.94rem;font-weight:500;color:var(--granite-dark)}
+.trust .ico{
+  width:36px;height:36px;border-radius:10px;flex:none;
+  display:grid;place-items:center;background:var(--white);border:1px solid var(--line);color:var(--granite);
+}
+@media (min-width: 640px){ .trust ul{grid-template-columns:1fr 1fr} }
+@media (min-width: 1024px){ .trust ul{grid-template-columns:repeat(4,1fr);gap:22px} }
+
+/* ---------------- Features ---------------- */
+.cards{display:grid;gap:18px}
+@media (min-width: 640px){ .cards{grid-template-columns:1fr 1fr} }
+@media (min-width: 1024px){ .cards{grid-template-columns:repeat(3,1fr)} }
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(20px,3vw,28px);
+  box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(147,133,129,.45)}
+.card-ico{
+  width:44px;height:44px;border-radius:11px;display:grid;place-items:center;
+  background:var(--lavender-tint);border:1px solid rgba(136,150,171,.34);
+  color:var(--granite);margin-bottom:16px;
+}
+.card h3{margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+
+/* ---------------- How it works ---------------- */
+.steps{display:grid;gap:18px;counter-reset:step}
+@media (min-width: 1024px){ .steps{grid-template-columns:repeat(3,1fr);gap:22px} }
+.step{
+  position:relative;background:var(--white);border:1px solid var(--line-warm);
+  border-radius:var(--radius);padding:28px 24px 24px;box-shadow:var(--shadow-sm);
+}
+.step-num{
+  display:grid;place-items:center;width:40px;height:40px;border-radius:11px;
+  background:var(--granite);color:#fff;font-weight:700;font-size:1rem;margin-bottom:16px;
+}
+.step h3{margin-bottom:8px}
+.step p{margin:0;color:var(--muted);font-size:.96rem}
+
+/* ---------------- Privacy spotlight ---------------- */
+.privacy{
+  background:
+    radial-gradient(720px 380px at 82% 8%, rgba(136,150,171,.30), transparent 62%),
+    var(--granite);
+  color:var(--paper);
+}
+.privacy-grid{display:grid;gap:clamp(32px,5vw,56px);align-items:center}
+.privacy h2{color:#fff}
+.privacy p{color:rgba(250,248,247,.86)}
+.privacy .eyebrow{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+.priv-list{display:grid;gap:16px;margin:26px 0 0}
+.priv-list li{display:flex;gap:12px;align-items:flex-start}
+.priv-list svg{flex:none;margin-top:3px;color:#BFD0CC}
+.priv-list b{display:block;color:#fff;font-weight:600;margin-bottom:2px}
+.priv-list span{color:rgba(250,248,247,.82);font-size:.94rem}
+@media (min-width: 1024px){ .privacy-grid{grid-template-columns:1.02fr .98fr;gap:48px;align-items:center} }
+
+.diagram{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+  border-radius:var(--radius-lg);padding:24px;
+}
+.diagram svg{display:block;width:100%;height:auto}
+
+/* ---------------- Audience split ---------------- */
+.split{display:grid;gap:18px}
+@media (min-width: 1024px){ .split{grid-template-columns:1fr 1fr;gap:22px} }
+.audience{
+  border-radius:var(--radius-lg);padding:clamp(22px,3.4vw,34px);
+  border:1px solid var(--line);
+  background:var(--white);
+}
+.audience.doctor{background:var(--white)}
+.audience.desk{background:var(--taupe-tint);border-color:var(--line-warm)}
+.audience-tag{
+  display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.07em;color:var(--granite);
+  background:var(--lavender-tint);border:1px solid var(--line);
+  padding:5px 12px;border-radius:999px;margin-bottom:16px;
+}
+.audience.desk .audience-tag{background:var(--white);border-color:var(--line-warm);color:var(--granite-dark)}
+.audience h3{font-size:clamp(1.2rem,2vw,1.45rem)}
+.audience p{color:var(--muted)}
+.check-list{display:grid;gap:11px;margin-top:18px}
+.check-list li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;color:var(--ink)}
+.check-list svg{flex:none;margin-top:3px;color:var(--granite)}
+
+/* ---------------- Testimonials ---------------- */
+.quotes{display:grid;gap:18px}
+@media (min-width: 1024px){ .quotes{grid-template-columns:1fr 1fr;gap:22px} }
+.quote{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(22px,3vw,30px);box-shadow:var(--shadow-sm);
+}
+.quote blockquote{margin:0 0 18px;font-size:1.03rem;color:var(--ink);line-height:1.6}
+.quote blockquote::before{content:"“";display:block;font-size:2.4rem;line-height:.6;color:var(--taupe);margin-bottom:10px;font-weight:700}
+.quote-who{display:flex;align-items:center;gap:12px}
+.quote-who .avatar{background:var(--taupe)}
+.quote-who strong{display:block;font-size:.93rem;color:var(--ink)}
+.quote-who small{font-size:.82rem;color:var(--muted)}
+.placeholder-note{
+  margin-top:18px;font-size:.82rem;color:var(--muted);
+  border-left:3px solid var(--taupe);padding-left:12px;
+}
+
+/* ---------------- FAQ ---------------- */
+.faq-wrap{max-width:820px;margin-inline:auto;display:grid;gap:12px}
+.faq details{
+  background:var(--white);border:1px solid var(--line);border-radius:12px;
+  padding:2px 4px;box-shadow:var(--shadow-sm);
+}
+.faq details[open]{border-color:rgba(147,133,129,.5)}
+.faq summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  cursor:pointer;list-style:none;padding:16px 16px;font-weight:600;color:var(--granite);
+  font-size:1rem;border-radius:12px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{background:var(--granite-tint)}
+.faq summary .chev{flex:none;transition:transform .22s ease;color:var(--taupe)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .faq-body{padding:0 16px 18px;color:var(--muted);font-size:.96rem}
+.faq .faq-body p{margin:0}
+.faq .faq-body p + p{margin-top:.7em}
+
+/* ---------------- Final CTA ---------------- */
+.cta{
+  background:
+    radial-gradient(640px 320px at 15% 0%, rgba(136,150,171,.26), transparent 60%),
+    var(--granite-dark);
+  color:var(--paper);
+}
+.cta-grid{display:grid;gap:clamp(30px,5vw,48px);align-items:start}
+@media (min-width: 1024px){ .cta-grid{grid-template-columns:1fr .92fr;gap:56px} }
+.cta h2{color:#fff}
+.cta p{color:rgba(250,248,247,.85)}
+.cta-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.contact-line{color:rgba(250,248,247,.8);font-size:.92rem;margin:18px 0 0}
+.contact-line a{color:#fff;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px}
+
+.form-card{
+  background:var(--white);border-radius:var(--radius-lg);padding:clamp(20px,3vw,28px);
+  box-shadow:var(--shadow-md);color:var(--ink);
+}
+.form-card h3{font-size:1.05rem;margin-bottom:6px}
+.form-card .form-sub{font-size:.86rem;color:var(--muted);margin-bottom:18px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:.82rem;font-weight:600;color:var(--granite)}
+.field input,.field textarea{
+  font:inherit;font-size:.95rem;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line-warm);border-radius:10px;
+  padding:11px 13px;width:100%;
+}
+.field textarea{resize:vertical;min-height:86px}
+.field input:focus,.field textarea:focus{border-color:var(--lavender);background:var(--white)}
+.field-error{font-size:.78rem;color:#8A3B34;min-height:0}
+.form-card .btn{width:100%;margin-top:4px}
+.form-status{font-size:.86rem;margin:12px 0 0;color:var(--granite-dark)}
+.form-status[data-state="ok"]{color:#2F5D4E;font-weight:600}
+.form-status[data-state="err"]{color:#8A3B34;font-weight:600}
+.form-note{font-size:.76rem;color:var(--muted);margin:12px 0 0;line-height:1.5}
+
+/* ---------------- Footer ---------------- */
+.site-footer{background:var(--granite-dark);color:rgba(250,248,247,.76);padding-block:48px 28px}
+.footer-grid{display:grid;gap:32px}
+@media (min-width: 768px){ .footer-grid{grid-template-columns:1.5fr 1fr 1fr} }
+.site-footer .brand{color:#fff}
+.site-footer p{font-size:.92rem;margin:14px 0 0;max-width:36ch}
+.site-footer h4{color:#fff;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.footer-links{display:grid;gap:9px}
+.footer-links a{color:rgba(250,248,247,.78);text-decoration:none;font-size:.92rem}
+.footer-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.16);margin-top:34px;padding-top:20px;
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+  font-size:.82rem;color:rgba(250,248,247,.66);
+}
+.footer-bottom .secure{display:inline-flex;align-items:center;gap:7px}
+
+/* ---------------- Scroll reveal ---------------- */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1 !important;transform:none !important;transition:none !important}
+  .btn:hover,.card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main" style="position:absolute;left:-9999px;top:0;background:var(--granite);color:#fff;padding:12px 18px;border-radius:0 0 10px 0;z-index:100" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to main content</a>
+
+<!-- ===================== 1. STICKY NAVBAR ===================== -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#top" aria-label="MediDesk home">
+      <!-- Logo mark -->
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="9" fill="#466362"/>
+        <path d="M17 9.5v15M9.5 17h15" stroke="#FAF8F7" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="24.5" cy="9.5" r="2.6" fill="#8896AB"/>
+      </svg>
+      <span>MediDesk</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-primary nav-cta-desktop" href="#download">Download the app</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="icon-open" d="M4 7h16M4 12h16M4 17h16"/>
+          <path class="icon-close" d="M6 6l12 12M18 6L6 18" style="display:none"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="btn btn-primary" href="#download">Download the app</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+  <!-- ===================== 2. HERO ===================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">Local-first practice software</span>
+        <h1 id="hero-title">Your patients, your schedule, your files — in one place.</h1>
+        <p class="hero-sub">MediDesk is a calm, private app for your practice. Book consultations, open any patient file in seconds, and keep your notes in order. Everything stays <strong>local and private</strong> on your own computer.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download">Download the app
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0l-4.5-4.5M12 16l4.5-4.5M4 20h16"/></svg>
+          </a>
+          <a class="btn btn-secondary" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          Works offline. No cloud account needed.
+        </p>
+      </div>
+
+      <!-- App mockup: appointment calendar + patient file -->
+      <div class="reveal" style="transition-delay:.08s">
+        <div class="mockup" role="img" aria-label="Preview of the MediDesk app: a daily appointment schedule on the left and a patient file with visit details on the right.">
+          <div class="mockup-bar" aria-hidden="true">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="mockup-title">MediDesk — Today</span>
+          </div>
+          <div class="mockup-body" aria-hidden="true">
+            <!-- Schedule panel -->
+            <div class="panel">
+              <div class="panel-head">
+                <span>Tuesday</span>
+                <span class="pill">9 appointments</span>
+              </div>
+              <div class="week">
+                <div>Mon</div><div class="today">Tue</div><div>Wed</div><div>Thu</div><div>Fri</div>
+              </div>
+              <div class="slots">
+                <div class="slot"><b>08:30</b><span>Routine check-up</span></div>
+                <div class="slot is-active"><b>09:00</b><span>S. Haddad — follow-up</span></div>
+                <div class="slot is-soft"><b>09:30</b><span>New patient</span></div>
+                <div class="slot"><b>10:00</b><span>Lab review</span></div>
+                <div class="slot is-soft"><b>10:30</b><span>A. Karim — results</span></div>
+                <div class="slot"><b>11:00</b><span>Free slot</span></div>
+              </div>
+            </div>
+
+            <!-- Patient file panel -->
+            <div class="panel">
+              <div class="panel-head">
+                <span>Patient file</span>
+                <span class="pill">Since 2019</span>
+              </div>
+              <div class="patient-card">
+                <div class="patient-row">
+                  <div class="avatar">SH</div>
+                  <div>
+                    <strong>Samir Haddad</strong>
+                    <small>ID #1042 · 12 visits</small>
+                  </div>
+                </div>
+                <div class="meta-grid">
+                  <div class="meta"><em>Age</em><span>41</span></div>
+                  <div class="meta"><em>Last visit</em><span>18 Nov</span></div>
+                  <div class="meta"><em>Allergies</em><span>Penicillin</span></div>
+                  <div class="meta"><em>Doctor</em><span>Dr. Benali</span></div>
+                </div>
+                <div class="note-lines"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. TRUST STRIP ===================== -->
+  <section class="trust" aria-label="Key reassurance points">
+    <div class="container">
+      <ul>
+        <li>
+          <span class="ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a9 9 0 0 1 14 0"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/><path d="M3 6l18 12"/></svg></span>
+          Works 100% offline
+        </li>
+        <li>
+          <span class="ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+          Data stays in your clinic
+        </li>
+        <li>
+          <span class="ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+          Install in minutes
+        </li>
+        <li>
+          <span class="ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v10H4z"/><path d="M7 12h4M15 12h2"/></svg></span>
+          No subscription required
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4. FEATURES GRID ===================== -->
+  <section class="section bg-paper" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Features</span>
+        <h2 id="features-title">Everything a small practice needs. Nothing it does not.</h2>
+        <p>Six tools that replace the paper folder, the spreadsheet and the sticky notes on your desk.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3M8 17.5h5"/></svg>
+          </div>
+          <h3>Appointment booking &amp; daily schedule</h3>
+          <p>Reserve consultation slots in two clicks. See your day and your week on one clear screen, with no double bookings.</p>
+        </article>
+
+        <article class="card reveal" style="transition-delay:.05s">
+          <div class="card-ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 17h5"/></svg>
+          </div>
+          <h3>Complete patient records &amp; visit history</h3>
+          <p>Personal details, every past visit, notes and prescriptions in one file. Scroll the history and see the whole story.</p>
+        </article>
+
+        <article class="card reveal" style="transition-delay:.1s">
+          <div class="card-ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h10l2.5 3L20 14l-3 3-5-4.5L9 10"/><path d="M13 15l3 3-2.5 2.5L8 15.5"/><path d="M6 12l3 3"/></svg>
+          </div>
+          <h3>Consultation notes &amp; prescriptions</h3>
+          <p>Write notes during the visit and print or export the prescription. Your wording, your template, saved with the file.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          </div>
+          <h3>Instant search across all files</h3>
+          <p>Type a name, a phone number or a date. The right file opens in about three seconds, even with thousands of records.</p>
+        </article>
+
+        <article class="card reveal" style="transition-delay:.05s">
+          <div class="card-ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13 6 9z"/><path d="M10 18a2 2 0 0 0 4 0"/></svg>
+          </div>
+          <h3>Reminders for upcoming consultations</h3>
+          <p>A short list on the home screen shows who comes next and which files are still missing information.</p>
+        </article>
+
+        <article class="card reveal" style="transition-delay:.1s">
+          <div class="card-ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6"/><path d="M4.5 12v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6"/></svg>
+          </div>
+          <h3>Local storage, automatic backups</h3>
+          <p>Your database sits on your own disk. MediDesk makes a backup copy on a schedule you choose, to a folder or drive you own.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. HOW IT WORKS ===================== -->
+  <section class="section bg-taupe-tint" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2 id="how-title">Three steps, and your practice is organized.</h2>
+        <p>No server room. No IT team. No account to create.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <div class="step-num">1</div>
+          <h3>Install on your computer</h3>
+          <p>Download the installer and run it on the practice computer. The app opens like any other program — no browser, no setup wizard.</p>
+        </li>
+        <li class="step reveal" style="transition-delay:.06s">
+          <div class="step-num">2</div>
+          <h3>Add patients &amp; open your schedule</h3>
+          <p>Create a file the first time a patient comes in. Your day view is ready with your working hours already in place.</p>
+        </li>
+        <li class="step reveal" style="transition-delay:.12s">
+          <div class="step-num">3</div>
+          <h3>Book consultations and keep every file up to date</h3>
+          <p>Add appointments, write notes during the visit, and close the day knowing every record is saved and backed up.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== 6. PRIVACY SPOTLIGHT ===================== -->
+  <section class="section privacy" id="privacy" aria-labelledby="privacy-title">
+    <div class="container privacy-grid">
+      <div class="reveal">
+        <span class="eyebrow">Local-first &amp; private</span>
+        <h2 id="privacy-title">Patient data never leaves your clinic.</h2>
+        <p>Most practice software keeps your records on someone else's server. MediDesk keeps them on your machine, in your room, under your key.</p>
+
+        <ul class="priv-list">
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+            <div><b>No cloud, no uploads</b><span>Nothing is sent over the internet. Not a name, not a note, not a backup.</span></div>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+            <div><b>Works without internet</b><span>If the connection is down, your day keeps running. The app does not wait for a server.</span></div>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+            <div><b>You own the data</b><span>Your database file is yours. Copy it, move it, or open it later — no export request needed.</span></div>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+            <div><b>No account, no tracking</b><span>The app needs no sign-up and sends us no usage data.</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Simple diagram: clinic computer <-> patients, no cloud -->
+      <div class="diagram reveal" style="transition-delay:.08s">
+        <svg viewBox="0 0 480 336" role="img" aria-label="Diagram: the MediDesk computer and the patient files sit inside the clinic walls. A crossed-out cloud shows that no cloud is used." style="display:block;width:100%;height:auto">
+          <!-- no cloud, above the clinic -->
+          <g fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2">
+            <circle cx="240" cy="52" r="34" stroke-dasharray="5 5"/>
+          </g>
+          <g transform="translate(225 37) scale(1.25)" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+          </g>
+          <path d="M222 34l36 34" stroke="#938581" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="240" y="102" text-anchor="middle" fill="#BFD0CC" font-size="10" font-family="inherit" letter-spacing="1.4">NO CLOUD</text>
+
+          <!-- clinic walls -->
+          <rect x="56" y="124" width="368" height="172" rx="18" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.28)" stroke-dasharray="6 6"/>
+          <text x="240" y="150" text-anchor="middle" fill="#BFD0CC" font-size="10" font-family="inherit" letter-spacing="1.8">YOUR CLINIC</text>
+
+          <!-- computer -->
+          <rect x="104" y="168" width="100" height="64" rx="8" fill="#FAF8F7" stroke="#8896AB" stroke-width="1.5"/>
+          <rect x="114" y="178" width="80" height="40" rx="4" fill="#E9EEED"/>
+          <path d="M126 192h16M126 202h32" stroke="#466362" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="142" y="232" width="24" height="6" rx="3" fill="#938581"/>
+          <text x="154" y="264" text-anchor="middle" fill="#E9EEED" font-size="10.5" font-family="inherit">MediDesk</text>
+
+          <!-- link: files stay here -->
+          <path d="M212 196h72" stroke="#8896AB" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M214 196l8-4.5v9z" fill="#8896AB"/>
+          <path d="M282 196l-8-4.5v9z" fill="#8896AB"/>
+
+          <!-- patient files -->
+          <g>
+            <rect x="300" y="170" width="70" height="18" rx="5" fill="#938581"/>
+            <rect x="300" y="184" width="62" height="18" rx="5" fill="#8896AB"/>
+            <rect x="300" y="198" width="54" height="18" rx="5" fill="#E9EEED" opacity=".85"/>
+            <path d="M308 179h40" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <text x="326" y="264" text-anchor="middle" fill="#E9EEED" font-size="10.5" font-family="inherit">Patient files</text>
+
+          <text x="240" y="322" text-anchor="middle" fill="#BFD0CC" font-size="10.5" font-family="inherit">Everything stays inside these walls.</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. TWO-AUDIENCE SPLIT ===================== -->
+  <section class="section bg-paper" id="who" aria-labelledby="audience-title">
+    <div class="container">
+      <div class="section-head reveal center" style="text-align:center">
+        <span class="eyebrow">Made for two desks</span>
+        <h2 id="audience-title">One app. Two very different days.</h2>
+        <p>The doctor needs the full picture. The front desk needs speed. Both get what they need.</p>
+      </div>
+
+      <div class="split">
+        <article class="audience doctor reveal">
+          <span class="audience-tag">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            For the doctor
+          </span>
+          <h3>Files, history and notes at a glance</h3>
+          <p>Open a patient and see the last visit, the prescriptions and the documents without searching through shelves.</p>
+          <ul class="check-list">
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Full visit timeline for every patient</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Notes and prescriptions saved with the file</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Attach lab results and letters as PDFs</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Search one name, get one answer</li>
+          </ul>
+        </article>
+
+        <article class="audience desk reveal" style="transition-delay:.06s">
+          <span class="audience-tag">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            For the front desk
+          </span>
+          <h3>Fast booking, clear calendar, fewer phone calls</h3>
+          <p>Take a booking while the patient is still on the phone. No notebook, no double entry.</p>
+          <ul class="check-list">
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Book a slot in two clicks</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Day and week view in one screen</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Find a patient by phone number</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> Notes on cancellations and late arrivals</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 8. TESTIMONIALS ===================== -->
+  <!-- PLACEHOLDER CONTENT: these quotes are illustrative only.
+       Replace both with real, written-permission quotes before launch. -->
+  <section class="section bg-granite-tint" aria-labelledby="quotes-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">From the practice</span>
+        <h2 id="quotes-title">What doctors notice in the first week.</h2>
+        <p>Two short notes from practices that moved from paper to MediDesk.</p>
+      </div>
+
+      <div class="quotes">
+        <figure class="quote reveal" style="margin:0">
+          <blockquote>I stopped looking for folders. I type the name and the whole history is there — last visit, prescription, everything. It gave me my evenings back.</blockquote>
+          <figcaption class="quote-who">
+            <span class="avatar" aria-hidden="true">AB</span>
+            <span><strong>Dr. A. Benali</strong><small>General practitioner, single-doctor practice</small></span>
+          </figcaption>
+        </figure>
+
+        <figure class="quote reveal" style="margin:0;transition-delay:.06s">
+          <blockquote>The phone still rings, but I book while I talk. Our mornings feel calmer, and the doctor sees the same schedule I see.</blockquote>
+          <figcaption class="quote-who">
+            <span class="avatar" aria-hidden="true">LM</span>
+            <span><strong>Leïla M.</strong><small>Front desk, two-doctor clinic</small></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <p class="placeholder-note">Placeholder quotes, shown for layout only. They will be replaced with real quotes from real practices before launch.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 9. FAQ ===================== -->
+  <section class="section bg-paper faq" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head center reveal" style="text-align:center">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">Questions doctors ask us first.</h2>
+        <p>Short answers. No hidden conditions.</p>
+      </div>
+
+      <div class="faq-wrap">
+        <details class="reveal">
+          <summary>Does it need internet? <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="faq-body"><p>No. MediDesk runs on your computer and keeps all data on its disk. You can use it with the connection unplugged, every day of the week.</p></div>
+        </details>
+
+        <details class="reveal" style="transition-delay:.03s">
+          <summary>Where is my data stored? <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="faq-body"><p>In a database file on the practice computer, in a folder you choose during installation. No copy is sent to us or to any other service.</p></div>
+        </details>
+
+        <details class="reveal" style="transition-delay:.06s">
+          <summary>Can I back it up? <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="faq-body"><p>Yes. MediDesk writes automatic backups to a folder you pick — an external drive or a network folder in the clinic. You can also copy the database file yourself at any time.</p></div>
+        </details>
+
+        <details class="reveal" style="transition-delay:.09s">
+          <summary>Can patients book themselves? <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="faq-body"><p>Booking happens inside the clinic: your front desk or you add the appointment. This keeps patient data on your machine and keeps full control in your hands.</p></div>
+        </details>
+
+        <details class="reveal" style="transition-delay:.12s">
+          <summary>What happens if the computer fails? <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="faq-body"><p>Your backups are your safety net. Install MediDesk on a new machine and open your latest backup. Everything comes back: patients, visits, files and notes.</p></div>
+        </details>
+
+        <details class="reveal" style="transition-delay:.15s">
+          <summary>Is it suitable for my specialty? <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="faq-body"><p>MediDesk is built for solo doctors and small clinics — general practice, dentistry, physiotherapy and other specialties that run on appointments and patient files. If you work alone or with a small team, it fits.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 10. FINAL CTA ===================== -->
+  <section class="section cta" id="download" aria-labelledby="cta-title">
+    <div class="container cta-grid">
+      <div class="reveal">
+        <h2 id="cta-title">Start your first calm week.</h2>
+        <p>Install MediDesk on the practice computer and import your first patients today. No account, no card, no cloud.</p>
+        <div class="cta-actions">
+          <a class="btn btn-light" href="#" onclick="return false;" aria-describedby="download-pending">Download the app
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0l-4.5-4.5M12 16l4.5-4.5M4 20h16"/></svg>
+          </a>
+          <a class="btn btn-ghost-light" href="#how">See how it works</a>
+        </div>
+        <p class="contact-line" id="download-pending">The installer link is not live yet. Questions in the meantime: <a href="mailto:contact@yourdomain.com">contact@yourdomain.com</a></p>
+      </div>
+
+      <div class="form-card reveal" style="transition-delay:.06s">
+        <!-- Placeholder form: client-side only, no backend, nothing is sent. -->
+        <h3>Request a short demo</h3>
+        <p class="form-sub">Leave your details and we will get back to you. This form is a placeholder and sends nothing yet.</p>
+        <form id="demoForm" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+            <span class="field-error" id="name-error" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+            <span class="field-error" id="email-error" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="3" placeholder="Your practice type and how many patients you see in a day."></textarea>
+            <span class="field-error" id="message-error" role="alert"></span>
+          </div>
+          <button class="btn btn-primary" type="submit">Send request</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <p class="form-note">Placeholder form: it validates on your device and does not send data anywhere.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== 11. FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="MediDesk home">
+          <svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+            <rect width="34" height="34" rx="9" fill="#466362"/>
+            <path d="M17 9.5v15M9.5 17h15" stroke="#FAF8F7" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="24.5" cy="9.5" r="2.6" fill="#8896AB"/>
+          </svg>
+          <span>MediDesk</span>
+        </a>
+        <p>Your clinic, organized. Your data, yours. A local-first practice app for doctors and small clinics.</p>
+      </div>
+
+      <div>
+        <h4>Product</h4>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <div class="footer-links">
+          <a href="mailto:contact@yourdomain.com">contact@yourdomain.com</a>
+          <a href="#download">Request a demo</a>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> MediDesk. All rights reserved.</span>
+      <span class="secure">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        All patient data stays on your device
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Mobile menu ---------- */
+  var toggle = document.getElementById("menuToggle");
+  var menu = document.getElementById("mobileMenu");
+  var iconOpen = toggle ? toggle.querySelector(".icon-open") : null;
+  var iconClose = toggle ? toggle.querySelector(".icon-close") : null;
+
+  function setMenu(open) {
+    if (!menu || !toggle) return;
+    menu.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (iconOpen) iconOpen.style.display = open ? "none" : "";
+    if (iconClose) iconClose.style.display = open ? "" : "none";
+  }
+
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      setMenu(!menu.classList.contains("is-open"));
+    });
+  }
+  if (menu) {
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setMenu(false);
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menu && menu.classList.contains("is-open")) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth >= 1024 && menu && menu.classList.contains("is-open")) setMenu(false);
+  });
+
+  /* ---------- Scroll reveal (IntersectionObserver) ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("is-in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- FAQ: close other panels when one opens ---------- */
+  var faqItems = document.querySelectorAll(".faq details");
+  faqItems.forEach(function (item) {
+    item.addEventListener("toggle", function () {
+      if (!item.open) return;
+      faqItems.forEach(function (other) {
+        if (other !== item) other.open = false;
+      });
+    });
+  });
+
+  /* ---------- Demo form: client-side validation only ---------- */
+  var form = document.getElementById("demoForm");
+  if (form) {
+    var status = document.getElementById("formStatus");
+    var nameEl = document.getElementById("name");
+    var emailEl = document.getElementById("email");
+    var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function setError(input, message) {
+      var slot = document.getElementById(input.id + "-error");
+      if (slot) slot.textContent = message || "";
+      input.setAttribute("aria-invalid", message ? "true" : "false");
+      return !message;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var okName = setError(nameEl, nameEl.value.trim() ? "" : "Please add your name.");
+      var okEmail = setError(emailEl, emailRe.test(emailEl.value.trim()) ? "" : "Please add a valid email address.");
+      var ok = okName && okEmail;
+
+      status.setAttribute("data-state", ok ? "ok" : "err");
+      status.textContent = ok
+        ? "Thank you. This is a placeholder form, so nothing was sent — please email us instead."
+        : "Please correct the fields above.";
+
+      if (!ok) {
+        var firstBad = form.querySelector('[aria-invalid="true"]');
+        if (firstBad) firstBad.focus();
+      }
+    });
+
+    [nameEl, emailEl].forEach(function (el) {
+      el.addEventListener("input", function () {
+        if (el.getAttribute("aria-invalid") === "true") setError(el, "");
+      });
+    });
+  }
+
+  /* ---------- Smooth anchor scroll with sticky-header offset ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      var id = link.getAttribute("href");
+      if (!id || id === "#") return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({
+        behavior: reduce ? "auto" : "smooth",
+        block: "start"
+      });
+      history.replaceState(null, "", id);
+    });
+  });
+
+  /* ---------- Footer year ---------- */
+  var year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
