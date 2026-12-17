@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "sizeLabel": "37.6 MB",
+  "platform": "Windows 10/11 (64-bit)",
+  "downloadUrl": "/installers/MediDesk-1.0.0.exe",
+  "releasedAt": "2026-12-12",
+  "notes": "Initial MediDesk release: offline SQLite patient records, conflict-free day/week scheduling, SOAP templates, allergy-checked prescriptions with PDF export, and AES-GCM encrypted .mdbk backups."
+}

@@ -1,0 +1,21 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Public read for Windows installer binaries
+    match /installers/{fileName} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Optional P1: client-side AES-GCM encrypted .mdbk backup blobs per doctor UID
+    match /encryptedBackups/{uid}/{fileName} {
+      allow read, write: if request.auth != null
+                           && request.auth.uid == uid
+                           && request.auth.token.licensed == true;
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

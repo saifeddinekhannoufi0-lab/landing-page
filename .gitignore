@@ -1,0 +1,25 @@
+# Python
+server/.venv/
+**/__pycache__/
+*.pyc
+server/build/
+server/dist/
+server/static/
+*.db
+*.db-wal
+*.db-shm
+*.mdbk
+
+# Node
+**/node_modules/
+landing/dist/
+app/dist/
+
+# Installer output
+installer/output/*.exe
+landing/public/installers/*.exe
+
+# Env / Firebase local
+.env
+.env.local
+.firebase/
